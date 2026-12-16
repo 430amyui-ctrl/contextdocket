@@ -6,6 +6,8 @@ A local-first CLI for AI-assisted development. Check whether reported work meets
 
 [한국어](README.ko.md) · [PyPI](https://pypi.org/project/contextdocket/) · [GitHub Release v0.1.0](https://github.com/430amyui-ctrl/contextdocket/releases/tag/v0.1.0) · [MIT](LICENSE)
 
+[Public roadmap](ROADMAP.md) · [Discussions](https://github.com/430amyui-ctrl/contextdocket/discussions) · [Projects](https://github.com/users/430amyui-ctrl/projects/1)
+
 ![Actual CONTEXTDOCKET CLI output from a synthetic demo. A reported completion fails verification, a protected file changes, and both handoff files are saved and checked.](docs/media/cli-demo.gif)
 
 [Read the demo transcript](docs/media/demo-transcript.txt)

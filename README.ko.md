@@ -6,6 +6,8 @@ AI 개발 작업을 이어가기 위한 로컬 CLI입니다. 완료 보고를 �
 
 [English](README.md) · [PyPI](https://pypi.org/project/contextdocket/) · [GitHub Release v0.1.0](https://github.com/430amyui-ctrl/contextdocket/releases/tag/v0.1.0) · [MIT](LICENSE)
 
+[공개 로드맵](ROADMAP.md) · [Discussions](https://github.com/430amyui-ctrl/contextdocket/discussions) · [Projects](https://github.com/users/430amyui-ctrl/projects/1)
+
 ![실제 CLI로 합성 예제를 실행한 시연. 완료 보고된 작업이 검증에 실패하고, 보호 파일 변경을 감지한 뒤 인수인계 파일 두 종류를 저장하고 확인합니다.](docs/media/cli-demo.gif)
 
 [시연 출력 읽기](docs/media/demo-transcript.txt)
