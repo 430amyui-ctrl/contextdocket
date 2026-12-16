@@ -1,0 +1,57 @@
+# Inactive example. Review RELEASE_CHECKLIST.md before enabling.
+name: Publish reviewed tag
+on:
+  workflow_dispatch:
+    inputs:
+      index:
+        type: choice
+        required: true
+        default: testpypi
+        options: [testpypi, pypi]
+permissions: {}
+jobs:
+  build:
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.13'
+      - run: python -m pip install '.[dev]'
+      - env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: python -c "import os, tomllib; assert os.environ['RELEASE_TAG'] == 'v' + tomllib.load(open('pyproject.toml','rb'))['project']['version']"
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - run: python tools/check_dist.py dist
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: reviewed-dist
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ inputs.index }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: reviewed-dist
+          path: dist
+      - run: |
+          cd dist
+          sha256sum -c SHA256SUMS.txt
+          mv SHA256SUMS.txt ..
+      - uses: pypa/gh-action-pypi-publish@ed0c53931b1dc9bd32cbe73a98c7f6766f8a527e # v1.13.0
+        with:
+          repository-url: ${{ inputs.index == 'testpypi' && 'https://test.pypi.org/legacy/' || 'https://upload.pypi.org/legacy/' }}
+          packages-dir: dist

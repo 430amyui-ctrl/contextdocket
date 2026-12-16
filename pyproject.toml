@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contextdocket"
+version = "0.1.0"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+description = "Local project evidence, protected paths and reviewed AI handoffs"
+dependencies = ["typer>=0.16,<1", "rich>=13,<16", "pydantic>=2.10,<3", "jsonschema>=4.23,<5"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Python :: 3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1", "build>=1.2,<2", "twine>=6,<7", "PyYAML>=6,<7", "packaging>=24"]
+
+[project.scripts]
+contextdocket = "contextdocket.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+contextdocket = ["locales/*.json", "schemas/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","UP"]

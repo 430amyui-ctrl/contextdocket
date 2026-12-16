@@ -1,0 +1,9 @@
+include LICENSE README.ko.md
+include schemas/project-state.schema.json
+include .github/workflows/ci.yml .github/workflows/package-check.yml docs/templates/release.yml
+include docs/QUICK_START.md docs/QUICK_START.ko.md docs/PYTHON_API.md docs/PYTHON_API.ko.md docs/JSON_SCHEMA.md docs/JSON_SCHEMA.ko.md docs/GITHUB_ACTIONS.md docs/GITHUB_ACTIONS.ko.md SECURITY.md CONTRIBUTING.md GOVERNANCE.md ROADMAP.md
+recursive-include examples *.py *.yml *.md *.json
+recursive-include tests *.py
+recursive-include tools *.py
+global-exclude *.py[cod] .env* *.db *.bak *.log *.pem *.key
+prune examples/__pycache__

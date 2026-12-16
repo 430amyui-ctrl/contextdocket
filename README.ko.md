@@ -1,0 +1,169 @@
+# CONTEXTDOCKET
+
+**추측이 아닌 근거를 바탕으로 개발을 이어갑니다.**
+
+AI 개발 작업의 연속성과 신뢰성을 위한 로컬 기반 오픈소스 개발 도구입니다. 요구사항, 개발 작업, 구현 근거 및 보호 규칙을 추적하고, 실제 프로젝트 상태를 바탕으로 구조화된 인수인계 자료를 생성하는 것을 목표로 합니다.
+
+## 현재 상태
+초기 공개 준비판 v0.1.0입니다. 공개 배포 전입니다. 초기 버전은 Python 3.11 이상, CLI, 영문·한글, SQLite, Markdown/JSON 내보내기를 목표로 하며 GUI는 후속 개발입니다. OpenAI 또는 다른 AI 서비스와의 공식 제휴를 의미하지 않습니다.
+
+## 빠른 시작
+
+로컬 소스 또는 v0.1.0 Wheel을 설치한 뒤 아래 빠른 시작에서 첫 인수인계를 검토하고 저장하세요. Universal, Codex, Claude Code, Cursor용 안내와 함께 문서를 직접 전달할 수 있습니다. 등록한 완료 조건을 실제 파일이나 관찰 기록과 대조합니다.
+
+[빠른 시작](docs/QUICK_START.ko.md) · [Python SDK](docs/PYTHON_API.ko.md) · [JSON 스키마](docs/JSON_SCHEMA.ko.md) · [GitHub Actions 예제](docs/GITHUB_ACTIONS.ko.md) · [기여](CONTRIBUTING.md) · [보안](SECURITY.md)
+
+로컬 환경은 Windows와 CPython 3.15.2입니다. macOS·Linux 및 Python 3.15.2 이외 버전은 미검증입니다. 공개 후 준비된 CI로 검증할 예정입니다.
+
+## 이용 흐름
+프로젝트 등록 → 분석 → 작업 등록 → 상태 기록 → 변경 비교 → 완료 조건 검증 → 인수인계 검토 및 내보내기. 완료 보고와 검증 통과는 별개이며, 검증은 등록된 근거 범위에 한정됩니다. 민감 정보 탐지는 완전한 보호를 보장하지 않습니다. 설치 이후 핵심 기능은 오프라인 작동을 목표로 합니다.
+
+## 개발 및 기여
+기획 문서와 TEST_PLAN.md, SECURITY.md를 참고합니다. 아래 명령으로 로컬 설치본을 확인할 수 있습니다. 예제에는 합성 자료만 사용하고 비밀 정보와 비공개 코드를 제출하지 않습니다. 공개 전 보안 제보 경로를 확정합니다.
+
+## 라이선스
+MIT 라이선스입니다. 저작권자는 430amyui-ctrl입니다. [LICENSE](LICENSE)를 참고하세요.
+
+## 로컬 사용법
+
+C:\CONTEXTDOCKET에는 가상환경이 설치되어 있습니다. 새로 설치할 때만 아래 두 명령을 프로젝트 루트에서 실행하세요. 설치에는 인터넷이 필요할 수 있습니다.
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+```
+
+PowerShell에서 분석할 기존 폴더 경로를 지정하세요. init은 .contextdocket/만 생성합니다. 이 폴더를 Git 제외 목록에 직접 추가하세요.
+
+```powershell
+$tool = ".\.venv\Scripts\contextdocket.exe"
+$project = "C:\path\to\project"
+& $tool --help
+& $tool --project $project doctor
+& $tool --project $project --lang ko init --name demo
+& $tool --project $project scan
+& $tool --project $project --json scan
+& $tool --project $project status
+```
+
+기본 언어는 영어입니다. 명령행 --lang en 또는 --lang ko가 프로젝트 설정에 우선합니다. 이름은 최초 초기화 시 저장됩니다. .contextdocket/config.toml의 language와 [scan] 항목을 직접 편집하세요. 예를 들어 exclude = ["vendor/", "*.local"]을 지정할 수 있습니다. 경로는 프로젝트 기준이며 기본 제외 정책을 해제할 수 없습니다.
+
+--verbose는 파일 목록을 보여줍니다. JSON은 언어와 무관한 식별자를 사용합니다. 종료 코드 0은 명령 실행 성공, 2는 사용법 또는 설정 오류, 5는 작업 오류입니다. 결과의 partial, issues, omissions를 확인하세요. Git 분석이 제한되면 .gitignore 적용이 보장되지 않습니다. DB는 암호화되지 않으며 탐지에 누락이 있을 수 있습니다. 공유 전 출력을 검토하세요. [개발 기록](docs/DEV_LOG.md)과 [기능별 상태](docs/IMPLEMENTATION_STATUS.md)를 참고하세요.
+
+## 작업 원장
+
+위에서 지정한 $tool과 $project를 사용합니다. 다음은 초기화한 빈 프로젝트용 합성 예제입니다. 기존 프로젝트에서는 실제 작업 ID와 숫자 조건 ID를 확인하세요. 마지막 명령은 조건을 비활성화합니다.
+
+```powershell
+& $tool --project $project task add "Autosave" --priority high --instruction "Save on edit" --description "Editor" --requirement "Save" --requirement "Restore" --file src/editor.py
+& $tool --project $project task list --sort priority
+& $tool --project $project --json task show TASK-001
+& $tool --project $project task update TASK-001 --status in_progress --priority critical
+& $tool --project $project task criterion add TASK-001 --type file_exists --path src/editor.py
+& $tool --project $project task criterion list TASK-001
+& $tool --project $project task criterion update TASK-001 1 --optional --description "Review file"
+& $tool --project $project task evidence add TASK-001 --type file --path src/editor.py --criterion-id 1
+& $tool --project $project task evidence list TASK-001
+& $tool --project $project task update TASK-001 --status reported_complete
+& $tool --project $project status
+& $tool --project $project task criterion remove TASK-001 1
+```
+
+- task add TITLE에 --instruction 또는 --instruction-file을 지정합니다. 생략하면 최초 제목을 원본으로 저장합니다. 원본은 이후 수정할 수 없습니다. task update ID는 --title, --status, --priority를 지원합니다.
+- 등록과 변경에서 --description 또는 --description-file, 반복 가능한 --requirement와 --file, 줄마다 경로 하나를 넣은 --files-from을 지원합니다. 변경 시 지정한 목록은 기존 목록 전체를 대체합니다. --clear-files와 --clear-requirements로 비울 수 있습니다. 파일 입력은 프로젝트 기준 UTF-8, 최대 1 MiB입니다. 관련 경로에는 생성 예정 파일도 허용합니다.
+- task list --sort created가 기본이고 priority는 긴급도 순입니다. 우선순위는 critical, high, medium(기본), low입니다. 진행 상태는 pending, in_progress, reported_complete, blocked, reopened, cancelled입니다.
+- 조건 등록과 수정에서 --type, --path, --value, --description, --required(기본) 또는 --optional을 사용합니다. file_exists와 file_changed는 경로, pattern_match는 경로와 값, test_pass와 manual_review는 설명이나 관련 정보를 지정합니다. 조건 등록은 실행을 유발하지 않습니다.
+- 근거는 --type file과 --path, git_commit과 --identifier(16진수 7~64자), test_result 또는 manual_note와 --description 등을 사용합니다. --description-file도 지원합니다. --criterion-id는 선택 사항입니다. 모든 근거의 출처는 user_reported이며 완료 보고만으로 검증 상태가 바뀌지 않습니다.
+- 기존 DB는 init 재실행 또는 첫 쓰기에서 스키마 5로 전환합니다. 구버전은 새 DB를 열 수 없습니다. 중요한 데이터는 사용 전 별도로 백업하세요. JSON과 TOML 버전은 1입니다. 알려진 민감 정보가 있는 줄은 [REDACTED]로 대체합니다. 완전한 비밀 탐지는 보장되지 않습니다. 명령행 기록과 원본 파일에는 입력이 남을 수 있으므로 인증 정보는 넣지 마세요.
+
+## 구현 근거 검증과 상태 비교
+
+기존 스키마 1·2·3·4는 첫 쓰기 또는 init 재실행 시 .contextdocket/before-v번호-임의값.bak에 SQLite 백업을 만든 뒤 스키마 5로 전환합니다. 중요 데이터는 미리 별도 보관하세요. 이전 도구는 전환한 폴더를 열 수 없고 일반 저장소 오류를 표시할 수 있습니다. 백업은 평문입니다. 복구하려면 원본을 보존한 채 별도 복사본에서 도구를 모두 종료하고 백업을 state.db로, 기존 설정을 config.toml로 사용하세요.
+
+다음은 합성 사용 예시입니다. 실제 작업 및 조건 ID, 프로젝트 내 경로와 스냅숏 ID를 사용하세요. 빈 프로젝트는 init 후 먼저 작업을 등록하세요. 두 시점 비교에는 두 번째 스냅숏이 필요합니다.
+
+```powershell
+& $tool --project $project snapshot create --name "Before" --description "Baseline"
+& $tool --project $project snapshot list
+& $tool --project $project snapshot show SNAP-001
+& $tool --project $project task criterion add TASK-001 --type file_exists --path app.py
+& $tool --project $project task criterion add TASK-001 --type file_changed --path app.py --value SNAP-001
+& $tool --project $project task criterion add TASK-001 --type pattern_match --path app.py --value "save" --mode contains --ignore-case
+& $tool --project $project verify
+& $tool --project $project --json verify --task TASK-001
+& $tool --project $project verification-history TASK-001
+& $tool --project $project diff
+& $tool --project $project diff --from SNAP-001
+& $tool --project $project diff --from SNAP-001 --to SNAP-002
+```
+
+file_changed의 --value는 명시적인 스냅숏 ID 또는 64자리 SHA-256입니다. 기준이 없으면 미확인입니다. pattern_match는 --mode contains, absent, regex와 --ignore-case를 지원합니다. 수정 시 --case-sensitive로 되돌릴 수 있습니다. 정규식은 128자, 입력 256 KiB, 별도 프로세스 1초로 제한합니다. 그룹, 중괄호, 선택 연산, 역참조와 과도한 반복은 제한됩니다. 문자열 일치는 실행 동작의 증명이 아닙니다.
+
+검증은 기본적으로 프로젝트 코드를 실행하지 않습니다. 아래 테스트 예시는 신뢰할 수 있는 프로젝트에서만 사용하세요. --allow-tests는 등록된 .py 파일을 대상으로 매번 argv, 실행 경로, 시간과 출력 한도를 표시하고 대화형 YES를 요구합니다. 비대화형 실행은 거부합니다. 테스트가 파일을 수정하거나 외부와 통신할 수 있습니다. 샌드박스가 아니며 자식 프로세스 격리를 보장하지 않습니다.
+
+```powershell
+& $tool --project $project task criterion add TASK-001 --type test_pass --path tests/test_app.py --value test_save
+& $tool --project $project verify --task TASK-001 --allow-tests --timeout 30
+& $tool --project $project import-junit TASK-001 4 --path report.xml
+& $tool --project $project task criterion add TASK-001 --type manual_review --description "Layout"
+& $tool --project $project manual-review TASK-001 5 --result passed --reviewer Reviewer --note "Layout checked"
+& $tool --project $project verify --task TASK-001
+```
+
+- pytest는 현재 Python 환경에 별도 설치해야 합니다. test_pass의 --path는 프로젝트 내 .py 파일이고 --value는 선택적인 함수명 또는 Class::method입니다. 임의 셸 명령은 받지 않습니다. 기본 30초, 허용 1~120초, 출력 256 KiB입니다. 시스템·임시 경로 변수만 선별하고 외부 플러그인 자동 로드, 캐시와 프로젝트 pytest 설정을 끕니다. 원문 로그를 저장하지 않습니다.
+- JUnit은 1 MiB 이하 UTF-8 XML에서 testcase 수만 집계하며 외부 제공 기록으로 남습니다. 직접 등록한 test_result도 자동 통과 근거가 아닙니다. 검증할 때 과거 pytest 성공을 재사용하지 않습니다. manual-review는 passed, failed, pending 중 명시한 결과를 사람의 확인으로 사용하며 서명이나 신원 인증은 없습니다.
+- 필수 조건이 하나 이상이고 모두 통과해야 verified입니다. 필수 실패는 failed, 일부만 통과하면 partial, 확인된 필수 조건이 없으면 unverified입니다. 조건과 관련 파일 변경 시 stale로 표시합니다. 테스트·수동 검토는 분석 가능한 전체 파일 목록과 해시까지 비교하므로 관련 없는 변경에도 재검증이 필요할 수 있습니다. 제외 파일이나 모든 의존 관계는 추적하지 않습니다. 과거 실행은 당시의 결과입니다.
+- 스냅숏은 소스 복원용 백업이 아닙니다. diff는 기본적으로 최신 스냅숏과 현재 상태를 비교합니다. 읽기 실패·정책상 제외·해시 미확보는 검사 불가로 구분합니다. Git이 없을 때 해시 비교와 원장 변경만 제공합니다.
+- 종료 코드 0은 정상, 1은 필수 검증 실패, 2는 입력·설정 오류, 5는 검사 또는 실행 오류, 6은 미완료·미검증입니다. 선택 조건 경고는 필수 조건의 판정을 바꾸지 않습니다. --json은 단일 JSON을 stdout에 쓰고 승인 안내는 stderr로 보냅니다.
+
+## 보호 규칙과 민감 정보 검사
+
+프로젝트 루트에서 기존 $tool과 $project 변수를 사용합니다. 아래는 합성 예시입니다. 실제 경로와 ID로 바꾸고 필요한 명령만 실행하세요. rebaseline과 remove는 각각 기준 교체와 규칙 비활성화를 요청합니다.
+
+```powershell
+& $tool --project $project lock add "Keep offline support"
+& $tool --project $project lock add "Keep logo" --path assets/logo.svg --description "Brand asset"
+& $tool --project $project lock add "Keep settings" --directory src/settings --task TASK-001
+& $tool --project $project lock list --all
+& $tool --project $project lock show LOCK-002
+& $tool --project $project lock check
+& $tool --project $project lock check --id LOCK-003
+& $tool --project $project lock update LOCK-002 --title "Keep existing logo"
+& $tool --project $project lock rebaseline LOCK-002
+& $tool --project $project lock remove LOCK-002
+& $tool --project $project privacy scan
+& $tool --project $project privacy scan --path src/config.py
+& $tool --project $project --json privacy scan
+```
+
+- lock add TITLE은 자연어 규칙입니다. --path 또는 --directory는 현재 존재하는 프로젝트 상대 경로를 지정합니다. --task를 생략하면 공통 규칙입니다. --description으로 세부 지침을 등록합니다. update는 --title과 --description만 바꿉니다. 목록은 기본적으로 활성 규칙만 표시합니다.
+- 원본 파일의 권한을 바꾸거나 복구하지 않습니다. SHA-256 내용 비교를 사용합니다. 제외·읽기 실패·민감 정보 의심·제한 초과로 전체 기준을 확정할 수 없으면 등록을 거부합니다. 자연어 준수는 사람이 검토해야 합니다.
+- rebaseline과 remove는 stderr 미리보기를 확인한 뒤 대화형 터미널에 YES를 입력해야 합니다. 기준 변경 중 파일이 바뀌면 중단합니다. 이전 기준과 시각은 lock show로 조회합니다. check는 마지막 검사 상태만 기록합니다. status와 task show는 현재 상태를 조회합니다. diff의 current_rules는 두 과거 스냅숏을 비교할 때도 현재 작업 공간을 기준으로 합니다.
+- privacy scan은 로컬 UTF-8 텍스트를 검사합니다. --path도 기본 및 사용자 제외를 준수합니다. 제외 경로는 디렉터리 단위로 집계할 수 있습니다. 한 줄에 여러 유형이 있으면 유형별로 집계합니다. 파일에 쓰지 않으며 DB에는 검사 요약만 남깁니다. 기존 저장 데이터는 출력 시 다시 검사합니다. 전체 DB나 과거 백업을 자동 정리하지 않습니다.
+- 종료 코드 0은 정상, 1은 필수 검증 실패, 2는 입력·승인·스키마 오류, 3은 보호 변경, 4는 민감 정보 탐지 또는 검사 범위 부족으로 차단, 5는 경로·실행 오류, 6은 미확인 또는 불완전한 보호 검사입니다. eligible_only는 검사한 범위에만 적용됩니다.
+- SQLite와 백업은 평문입니다. 버전 불일치 시 호환 도구 또는 별도 복원본을 사용하세요. 자세한 제한은 [보안 정책](SECURITY.md)에 있습니다.
+
+## 인수인계 검토와 저장
+
+설치 후 이 저장소에서 아래 두 줄을 먼저 실행하세요. Demo는 아직 없는 폴더여야 합니다. 합성 예제가 초기화, 스캔, 작업 등록, 보호 파일 변경, 차이 비교, 검증을 실행합니다. 완료 보고와 달리 export.py가 없고 app.py 검증은 통과합니다. 문서 작업은 대기 중입니다. 설정 변경과 합성 값 마스킹도 확인하세요. 두 미리보기를 검토한 후 REVIEWED_TOKEN을 예제에서 출력한 시각과 해시 전체로 바꿔 저장하세요. [실제 Markdown](examples/HANDOFF.md)과 [실제 JSON](examples/PROJECT_STATE.json)의 시각, ID, 해시는 실행마다 달라질 수 있습니다.
+
+~~~powershell
+$project = ".\Demo"
+.\.venv\Scripts\python.exe examples\demo.py $project
+$tool = ".\.venv\Scripts\contextdocket.exe"
+& $tool --project $project handoff --scope all --approve-digest REVIEWED_TOKEN
+& $tool --project $project history
+& $tool --project $project history show HANDOFF-001
+& $tool --project $project --lang ko handoff --task TASK-001 --preview
+& $tool --project $project --json handoff --scope open --target codex --max-chars 12000 --preview
+& $tool --project $project handoff --profile detailed --split --preview
+& $tool --project $project config
+& $tool --project $project config set format both
+& $tool --project $project config get format
+~~~
+
+- 초기화된 프로젝트에서 handoff를 대화형으로 실행하면 검토 후 YES를 입력해야 저장됩니다. 리디렉션 또는 --json 사용 시 --preview의 files와 approve_digest를 검토한 뒤 동일한 옵션에서 --preview를 --approve-digest TOKEN으로 교체하세요. 30분이 지나거나 내용이 달라지면 다시 검토하세요. 자동 승인 연결은 피하고 문서는 직접 전달하세요.
+- config set KEY VALUE로 프로젝트별 SQLite 기본값을 지정합니다. CLI 옵션, 저장 설정, 내장 기본값 순으로 적용합니다. target은 universal 또는 codex, claude, cursor입니다. scope는 open 또는 all, task입니다. --task ID는 특정 작업을 선택합니다. open은 취소와 검증 통과한 완료 보고를 제외합니다. profile은 standard 또는 compact, detailed입니다. format은 both 또는 md, json입니다. language는 TOML의 en 또는 ko를 따릅니다. output은 .contextdocket/handoffs, max_chars는 파일당 1000000자입니다. 허용 범위는 1~1000000자입니다. --lang은 명령 앞에 두세요. --target, --scope, --profile, --format, --output, --max-chars는 명령 뒤에 둡니다.
+- standard는 전체 파일 목록과 스냅숏 색인을 생략합니다. compact는 이전 검증, 구조 및 변경 상세를 더 줄입니다. detailed에서 --split을 지정하면 Markdown 6개를 추가합니다. 공통 모델에서 분량을 줄이며 privacy.omitted에 종류와 수량을 표시합니다. 보호 규칙과 현재 실패를 유지할 수 없으면 중단합니다. 글자 수는 토큰 수와 다릅니다.
+- 선택한 폴더에 HANDOFF-NNN을 새로 만듭니다. 프로젝트 안에서는 안전한 상대 경로를 쓰세요. 사용자 지정 경로는 다음 스캔에 포함될 수 있습니다. 외부 기존 폴더는 미리보기와 승인 모두 --allow-external --output 절대경로를 명시하고 history show에도 --output을 지정하세요. 절대 경로는 이력에 저장하지 않습니다. 과거 상태와 무결성만 조회합니다. 공유 전 파일을 직접 확인하세요.
+- handoff, history, config의 0은 요청 성공이며 문서 안의 검증 실패와 별개입니다. 2는 사용법, 스키마, 분량, 승인 취소 또는 만료·변경, 4는 보안 차단, 5는 경로, 충돌, 정리 또는 입출력 실패입니다. 먼저 실패한 검사에서 중단합니다. 1, 3, 6은 기존 검사 명령에서 유지합니다.

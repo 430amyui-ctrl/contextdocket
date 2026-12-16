@@ -1,0 +1,795 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CONTEXTDOCKET Project State v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generator",
+    "generated_at",
+    "handoff_id",
+    "project",
+    "repository",
+    "current_state",
+    "tasks",
+    "validation",
+    "constraints",
+    "changes",
+    "next_steps",
+    "limitations",
+    "privacy",
+    "export_settings"
+  ],
+  "properties": {
+    "schema_version": {
+      "description": "Independent data contract version.",
+      "const": 1
+    },
+    "generator": {
+      "description": "Application and version that generated the handoff.",
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "const": "CONTEXTDOCKET"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "generated_at": {
+      "description": "Time of the reviewed export in ISO 8601.",
+      "type": "string",
+      "format": "date-time"
+    },
+    "handoff_id": {
+      "description": "Workspace-local handoff identifier.",
+      "type": "string",
+      "pattern": "^HANDOFF-[0-9]{3,18}$"
+    },
+    "project": {
+      "description": "Sanitized project identity and display name.",
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "repository": {
+      "description": "Repository metadata. Branch and commit can be unknown. Full inventory can be omitted.",
+      "type": "object",
+      "required": [
+        "state",
+        "branch",
+        "commit",
+        "stack",
+        "languages"
+      ],
+      "properties": {
+        "state": {
+          "type": "string"
+        },
+        "branch": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stack": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "languages": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "dependencies": {
+          "type": "object"
+        },
+        "directories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "entrypoints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "other_files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "current_state": {
+      "description": "Counts for included tasks and the comparison baseline.",
+      "type": "object",
+      "required": [
+        "included",
+        "verification_counts",
+        "snapshot_id",
+        "issues"
+      ],
+      "properties": {
+        "included": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verification_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^SNAP-[0-9]{3,18}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "previous_states": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "created_at",
+              "name",
+              "description"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^SNAP-[0-9]{3,18}$"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "tasks": {
+      "description": "Task progress and current verification. Evidence may be omitted for size.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "status",
+          "verification",
+          "priority",
+          "origin",
+          "revision",
+          "created_at",
+          "updated_at",
+          "description",
+          "original_instruction",
+          "files",
+          "criteria",
+          "requirements",
+          "stale_reasons",
+          "warnings"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^TASK-[0-9]{3,18}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "in_progress",
+              "reported_complete",
+              "blocked",
+              "reopened",
+              "cancelled"
+            ]
+          },
+          "verification": {
+            "enum": [
+              "verified",
+              "partial",
+              "failed",
+              "unverified",
+              "stale"
+            ]
+          },
+          "priority": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "origin": {
+            "const": "user_reported"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "description": {
+            "type": "string"
+          },
+          "original_instruction": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "criteria": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "description",
+                "required",
+                "revision",
+                "path",
+                "value"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "type": {
+                  "enum": [
+                    "file_exists",
+                    "file_changed",
+                    "pattern_match",
+                    "test_pass",
+                    "manual_review"
+                  ]
+                },
+                "description": {
+                  "type": "string"
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "origin",
+                "kind",
+                "created_at"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "origin": {
+                  "enum": [
+                    "observed",
+                    "imported",
+                    "user_reported"
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "file",
+                    "git_commit",
+                    "test_result",
+                    "manual_note"
+                  ]
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "stale_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "validation": {
+      "description": "Task-ID keyed observations. Historical results may no longer apply.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^TASK-[0-9]{3,18}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "latest_record",
+          "historical_only",
+          "reviews"
+        ],
+        "properties": {
+          "latest_record": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "verification",
+                  "checked_at",
+                  "run_id",
+                  "results"
+                ],
+                "properties": {
+                  "verification": {
+                    "enum": [
+                      "verified",
+                      "partial",
+                      "failed",
+                      "unverified",
+                      "stale"
+                    ]
+                  },
+                  "checked_at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "run_id": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "results": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "origin",
+                        "outcome",
+                        "reason",
+                        "checked_at"
+                      ],
+                      "properties": {
+                        "origin": {
+                          "enum": [
+                            "observed",
+                            "imported",
+                            "human",
+                            "not_run",
+                            "user_reported"
+                          ]
+                        },
+                        "outcome": {
+                          "enum": [
+                            "passed",
+                            "failed",
+                            "pending",
+                            "error",
+                            "skipped"
+                          ]
+                        },
+                        "reason": {
+                          "type": "string"
+                        },
+                        "checked_at": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "historical_only": {
+            "type": "boolean"
+          },
+          "previous_runs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "origin",
+                "created_at"
+              ],
+              "properties": {
+                "origin": {
+                  "enum": [
+                    "human",
+                    "imported"
+                  ]
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "constraints": {
+      "description": "Active advisory rules, current baseline differences and limits.",
+      "type": "object",
+      "required": [
+        "schema_version",
+        "rules",
+        "summary",
+        "limitations"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "scope",
+              "kind",
+              "result",
+              "active",
+              "task_id",
+              "relative_path",
+              "baseline",
+              "changes",
+              "unavailable"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^LOCK-[0-9]{3,18}$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "scope": {
+                "enum": [
+                  "task",
+                  "project"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "instruction",
+                  "protected_file",
+                  "protected_directory"
+                ]
+              },
+              "result": {
+                "enum": [
+                  "added",
+                  "modified",
+                  "deleted",
+                  "unchanged",
+                  "unverified",
+                  "unavailable"
+                ]
+              },
+              "active": {
+                "const": true
+              },
+              "task_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^TASK-[0-9]{3,18}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "relative_path": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "baseline": {
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "unavailable": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "changes": {
+      "description": "Snapshot and Git file metadata. Individual groups can be omitted for size.",
+      "type": "object"
+    },
+    "next_steps": {
+      "description": "IDs of existing open work. No generated tasks.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^TASK-[0-9]{3,18}$"
+      }
+    },
+    "limitations": {
+      "description": "Inspection limitations and missing information.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "privacy": {
+      "description": "Best-effort inspection and omission counts.",
+      "type": "object",
+      "required": [
+        "policy",
+        "masked",
+        "masked_findings",
+        "exclusions",
+        "omitted",
+        "source_content"
+      ],
+      "properties": {
+        "policy": {
+          "const": "known_patterns_only"
+        },
+        "masked": {
+          "type": "boolean"
+        },
+        "masked_findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exclusions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "omitted": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "source_content": {
+          "const": "excluded"
+        }
+      }
+    },
+    "export_settings": {
+      "description": "Effective rendering settings used for this document.",
+      "type": "object",
+      "required": [
+        "target",
+        "profile",
+        "format",
+        "scope",
+        "language",
+        "max_chars",
+        "split"
+      ],
+      "properties": {
+        "target": {
+          "enum": [
+            "universal",
+            "codex",
+            "claude",
+            "cursor"
+          ]
+        },
+        "profile": {
+          "enum": [
+            "compact",
+            "standard",
+            "detailed"
+          ]
+        },
+        "format": {
+          "enum": [
+            "md",
+            "json",
+            "both"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "all",
+            "open",
+            "task"
+          ]
+        },
+        "language": {
+          "enum": [
+            "en",
+            "ko"
+          ]
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "split": {
+          "type": "boolean"
+        }
+      }
+    },
+    "guidance": {
+      "description": "Localized adapter guidance.",
+      "type": "object",
+      "required": [
+        "common",
+        "adapter",
+        "boundary"
+      ],
+      "properties": {
+        "common": {
+          "type": "string"
+        },
+        "adapter": {
+          "type": "string"
+        },
+        "boundary": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
