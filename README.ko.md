@@ -13,7 +13,7 @@ AI 개발 작업의 연속성과 신뢰성을 위한 로컬 기반 오픈소스 
 
 [빠른 시작](docs/QUICK_START.ko.md) · [Python SDK](docs/PYTHON_API.ko.md) · [JSON 스키마](docs/JSON_SCHEMA.ko.md) · [GitHub Actions 예제](docs/GITHUB_ACTIONS.ko.md) · [기여](CONTRIBUTING.md) · [보안](SECURITY.md)
 
-로컬 환경은 Windows와 CPython 3.15.2입니다. macOS·Linux 및 Python 3.15.2 이외 버전은 미검증입니다. 공개 후 준비된 CI로 검증할 예정입니다.
+[GitHub Actions](https://github.com/430amyui-ctrl/contextdocket/actions/runs/49809664342)에서 Windows와 Ubuntu의 Python 3.11~3.15 조합 10개가 모두 통과했습니다. macOS 5개는 GitHub 호스팅 러너를 배정받지 못해 실행 전에 취소됐으며 미검증입니다.
 
 ## 이용 흐름
 프로젝트 등록 → 분석 → 작업 등록 → 상태 기록 → 변경 비교 → 완료 조건 검증 → 인수인계 검토 및 내보내기. 완료 보고와 검증 통과는 별개이며, 검증은 등록된 근거 범위에 한정됩니다. 민감 정보 탐지는 완전한 보호를 보장하지 않습니다. 설치 이후 핵심 기능은 오프라인 작동을 목표로 합니다.

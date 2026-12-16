@@ -6,6 +6,7 @@
 .github/PULL_REQUEST_TEMPLATE.md
 .github/workflows/ci.yml
 .github/workflows/package-check.yml
+.github/workflows/release.yml
 .gitignore
 ARCHITECTURE.md
 CHANGELOG.md
@@ -28,6 +29,7 @@ docs/PYTHON_API.md
 docs/QUICK_START.ko.md
 docs/QUICK_START.md
 docs/RELEASE_CHECKLIST.md
+docs/RELEASE_v0.1.0.md
 docs/templates/release.yml
 examples/demo.py
 examples/github-actions/check.py

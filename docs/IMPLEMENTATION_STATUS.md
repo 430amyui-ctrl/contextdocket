@@ -1,6 +1,8 @@
 # CONTEXTDOCKET v0.1.0 · Release Fast Track
 
-로컬 공개 준비판. 초기 기능 66개 및 기존 SDK 연동 검증 1개 유지. 전체 130개 중 67개 검증, 1개 부분 구현, 1개 통합 대기, 61개 미착수. macOS·Linux 및 Python 3.15.2 이외 버전은 미검증. MIT 저작권자는 430amyui-ctrl로 확정했다. 외부 업로드 승인 전이다.
+로컬 공개 준비판. 초기 기능 66개 및 기존 SDK 연동 검증 1개 유지. 전체 130개 중 67개 검증, 1개 부분 구현, 1개 통합 대기, 61개 미착수. MIT 저작권자는 430amyui-ctrl이다. PyPI 게시 승인 대기 중이다.
+
+[GitHub 호환성 CI](https://github.com/430amyui-ctrl/contextdocket/actions/runs/49809664342)에서 Windows 및 Ubuntu의 Python 3.11~3.15 총 10개 조합이 통과했다. macOS 5개는 호스팅 러너 미배정으로 실행 전에 취소돼 미검증 상태를 유지한다. [패키지 검사](https://github.com/430amyui-ctrl/contextdocket/actions/runs/49809664365)는 통과했다. 기존 기능별 검증 수치는 유지한다.
 
 ## 이전 05-F 기록 · CONTEXTDOCKET v0.0.6 · PHASE 05-F
 

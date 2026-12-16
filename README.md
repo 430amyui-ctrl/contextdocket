@@ -5,7 +5,7 @@
 An open-source, local-first toolkit for AI-assisted development continuity. The goal is to preserve requirements, track implementation evidence, detect project changes and protect constraints, then produce reviewed structured handoffs across AI coding tools.
 
 ## Project status
-Local release candidate 0.1.0. Tested on Windows with Python 3.15.2. No public release. The initial release targets Python 3.11+, a CLI, English/Korean, local SQLite and Markdown/JSON exports. GUI is a later milestone. No affiliation with OpenAI, Anthropic or Cursor is implied.
+Release candidate 0.1.0. PyPI publication is pending. The initial release targets Python 3.11+, a CLI, English/Korean, local SQLite and Markdown/JSON exports. GUI is a later milestone. No affiliation with OpenAI, Anthropic or Cursor is implied.
 
 ## Start here
 
@@ -13,7 +13,7 @@ Install from the local source checkout or the v0.1.0 wheel. Run the synthetic qu
 
 [Quick start](docs/QUICK_START.md) · [Python SDK](docs/PYTHON_API.md) · [JSON Schema](docs/JSON_SCHEMA.md) · [GitHub Actions sample](docs/GITHUB_ACTIONS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-The local verification environment is Windows with CPython 3.15.2. Additional versions and operating systems are covered by the prepared CI configuration. Linux, macOS and Python versions other than 3.15.2 remain unverified. The GitHub Actions configuration is ready for future runs.
+[GitHub Actions](https://github.com/430amyui-ctrl/contextdocket/actions/runs/49809664342) passed all 10 Windows and Ubuntu jobs for Python 3.11–3.15. The 5 macOS jobs were cancelled before execution because GitHub could not assign a hosted runner. macOS remains unverified.
 
 ## Intended workflow
 Initialize a workspace, scan repository metadata, register a task, capture a snapshot, compare changes, check explicit acceptance criteria, then review and export a handoff. A reported completion is not verified implementation. Checks are limited to specified evidence; privacy detection is best effort. No AI API or network required for planned core features after installation.
