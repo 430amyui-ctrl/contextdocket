@@ -5,11 +5,11 @@
 An open-source, local-first toolkit for AI-assisted development continuity. The goal is to preserve requirements, track implementation evidence, detect project changes and protect constraints, then produce reviewed structured handoffs across AI coding tools.
 
 ## Project status
-Release candidate 0.1.0. PyPI publication is pending. The initial release targets Python 3.11+, a CLI, English/Korean, local SQLite and Markdown/JSON exports. GUI is a later milestone. No affiliation with OpenAI, Anthropic or Cursor is implied.
+Version 0.1.0 is available on [PyPI](https://pypi.org/project/contextdocket/0.1.0/) and [GitHub Releases](https://github.com/430amyui-ctrl/contextdocket/releases/tag/v0.1.0). The initial release targets Python 3.11+, a CLI, English/Korean, local SQLite and Markdown/JSON exports. GUI is a later milestone. No affiliation with OpenAI, Anthropic or Cursor is implied.
 
 ## Start here
 
-Install from the local source checkout or the v0.1.0 wheel. Run the synthetic quick start to review and save the first handoff. Use Universal, Codex, Claude Code or Cursor guidance when passing the document manually. Evidence checks compare actual files or explicitly recorded observations with registered acceptance criteria.
+Install with `pip install contextdocket` or use the local source checkout. Run the synthetic quick start to review and save the first handoff. Use Universal, Codex, Claude Code or Cursor guidance when passing the document manually. Evidence checks compare actual files or explicitly recorded observations with registered acceptance criteria.
 
 [Quick start](docs/QUICK_START.md) · [Python SDK](docs/PYTHON_API.md) · [JSON Schema](docs/JSON_SCHEMA.md) · [GitHub Actions sample](docs/GITHUB_ACTIONS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 

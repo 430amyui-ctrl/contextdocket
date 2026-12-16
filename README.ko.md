@@ -5,11 +5,11 @@
 AI 개발 작업의 연속성과 신뢰성을 위한 로컬 기반 오픈소스 개발 도구입니다. 요구사항, 개발 작업, 구현 근거 및 보호 규칙을 추적하고, 실제 프로젝트 상태를 바탕으로 구조화된 인수인계 자료를 생성하는 것을 목표로 합니다.
 
 ## 현재 상태
-초기 공개 준비판 v0.1.0입니다. 공개 배포 전입니다. 초기 버전은 Python 3.11 이상, CLI, 영문·한글, SQLite, Markdown/JSON 내보내기를 목표로 하며 GUI는 후속 개발입니다. OpenAI 또는 다른 AI 서비스와의 공식 제휴를 의미하지 않습니다.
+v0.1.0은 [PyPI](https://pypi.org/project/contextdocket/0.1.0/)와 [GitHub Releases](https://github.com/430amyui-ctrl/contextdocket/releases/tag/v0.1.0)에서 확인할 수 있습니다. 초기 버전은 Python 3.11 이상, CLI, 영문·한글, SQLite, Markdown/JSON 내보내기를 목표로 하며 GUI는 후속 개발입니다. OpenAI 또는 다른 AI 서비스와의 공식 제휴를 의미하지 않습니다.
 
 ## 빠른 시작
 
-로컬 소스 또는 v0.1.0 Wheel을 설치한 뒤 아래 빠른 시작에서 첫 인수인계를 검토하고 저장하세요. Universal, Codex, Claude Code, Cursor용 안내와 함께 문서를 직접 전달할 수 있습니다. 등록한 완료 조건을 실제 파일이나 관찰 기록과 대조합니다.
+`pip install contextdocket`로 설치한 뒤 아래 빠른 시작에서 첫 인수인계를 검토하고 저장하세요. Universal, Codex, Claude Code, Cursor용 안내와 함께 문서를 직접 전달할 수 있습니다. 등록한 완료 조건을 실제 파일이나 관찰 기록과 대조합니다.
 
 [빠른 시작](docs/QUICK_START.ko.md) · [Python SDK](docs/PYTHON_API.ko.md) · [JSON 스키마](docs/JSON_SCHEMA.ko.md) · [GitHub Actions 예제](docs/GITHUB_ACTIONS.ko.md) · [기여](CONTRIBUTING.md) · [보안](SECURITY.md)
 
