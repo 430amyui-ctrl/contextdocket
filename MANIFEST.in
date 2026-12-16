@@ -7,3 +7,4 @@ recursive-include tests *.py
 recursive-include tools *.py
 global-exclude *.py[cod] .env* *.db *.bak *.log *.pem *.key
 prune examples/__pycache__
+include docs/PYPI_DESCRIPTION.md

@@ -2,31 +2,47 @@
 
 **추측이 아닌 근거를 바탕으로 개발을 이어갑니다.**
 
-AI 개발 작업의 연속성과 신뢰성을 위한 로컬 기반 오픈소스 개발 도구입니다. 요구사항, 개발 작업, 구현 근거 및 보호 규칙을 추적하고, 실제 프로젝트 상태를 바탕으로 구조화된 인수인계 자료를 생성하는 것을 목표로 합니다.
+AI 개발 작업을 이어가기 위한 로컬 CLI입니다. 완료 보고를 등록된 조건과 대조하고, 보호 대상의 변경을 감지하며, 검토한 근거를 Markdown과 JSON으로 인수인계합니다.
 
-## 현재 상태
-v0.1.0은 [PyPI](https://pypi.org/project/contextdocket/0.1.0/)와 [GitHub Releases](https://github.com/430amyui-ctrl/contextdocket/releases/tag/v0.1.0)에서 확인할 수 있습니다. 초기 버전은 Python 3.11 이상, CLI, 영문·한글, SQLite, Markdown/JSON 내보내기를 목표로 하며 GUI는 후속 개발입니다. OpenAI 또는 다른 AI 서비스와의 공식 제휴를 의미하지 않습니다.
+[English](README.md) · [PyPI](https://pypi.org/project/contextdocket/) · [GitHub Release v0.1.0](https://github.com/430amyui-ctrl/contextdocket/releases/tag/v0.1.0) · [MIT](LICENSE)
 
-## 빠른 시작
+![실제 CLI로 합성 예제를 실행한 시연. 완료 보고된 작업이 검증에 실패하고, 보호 파일 변경을 감지한 뒤 인수인계 파일 두 종류를 저장하고 확인합니다.](docs/media/cli-demo.gif)
 
-`pip install contextdocket`로 설치한 뒤 아래 빠른 시작에서 첫 인수인계를 검토하고 저장하세요. Universal, Codex, Claude Code, Cursor용 안내와 함께 문서를 직접 전달할 수 있습니다. 등록한 완료 조건을 실제 파일이나 관찰 기록과 대조합니다.
+[시연 출력 읽기](docs/media/demo-transcript.txt)
 
-[빠른 시작](docs/QUICK_START.ko.md) · [Python SDK](docs/PYTHON_API.ko.md) · [JSON 스키마](docs/JSON_SCHEMA.ko.md) · [GitHub Actions 예제](docs/GITHUB_ACTIONS.ko.md) · [기여](CONTRIBUTING.md) · [보안](SECURITY.md)
+## 설치와 빠른 시작
 
-[GitHub Actions](https://github.com/430amyui-ctrl/contextdocket/actions/runs/49809664342)에서 Windows와 Ubuntu의 Python 3.11~3.15 조합 10개가 모두 통과했습니다. macOS 5개는 GitHub 호스팅 러너를 배정받지 못해 실행 전에 취소됐으며 미검증입니다.
+Python 3.11 이상 가상환경에서 설치하세요. 설치와 버전 확인이 끝나면 분석할 기존 프로젝트 폴더에서 나머지 명령을 실행합니다.
 
-## 이용 흐름
-프로젝트 등록 → 분석 → 작업 등록 → 상태 기록 → 변경 비교 → 완료 조건 검증 → 인수인계 검토 및 내보내기. 완료 보고와 검증 통과는 별개이며, 검증은 등록된 근거 범위에 한정됩니다. 민감 정보 탐지는 완전한 보호를 보장하지 않습니다. 설치 이후 핵심 기능은 오프라인 작동을 목표로 합니다.
+```sh
+python -m pip install contextdocket
+contextdocket --version
+contextdocket init
+contextdocket scan
+contextdocket --lang ko handoff --target codex --preview
+```
 
-## 개발 및 기여
-기획 문서와 TEST_PLAN.md, SECURITY.md를 참고합니다. 아래 명령으로 로컬 설치본을 확인할 수 있습니다. 예제에는 합성 자료만 사용하고 비밀 정보와 비공개 코드를 제출하지 않습니다. 공개 전 보안 제보 경로를 확정합니다.
+[빠른 시작](docs/QUICK_START.ko.md)에서 작업과 완료 조건 등록, 검증, 인수인계 검토 및 승인 저장을 따라 할 수 있습니다. 시연은 CSV 내보내기 파일이 일부러 빠진 합성 예제를 사용했습니다.
 
-## 라이선스
-MIT 라이선스입니다. 저작권자는 430amyui-ctrl입니다. [LICENSE](LICENSE)를 참고하세요.
+## 활용 사례 세 가지
 
-## 로컬 사용법
+| 활용 사례 | 실제 시연 결과 |
+|---|---|
+| AI의 완료 보고 확인 | TASK-001은 완료 보고됐지만 필수 파일 export.py가 없어 검증에 실패합니다. |
+| 보호 파일 변경 감지 | LOCK-001이 저장된 기준과 비교해 settings.py 변경을 감지합니다. |
+| 다른 AI에서 작업 이어가기 | Markdown과 JSON을 검토하고 승인해 저장한 뒤 직접 전달합니다. Codex, Claude Code, Cursor와 범용 형식을 지원합니다. |
 
-C:\CONTEXTDOCKET에는 가상환경이 설치되어 있습니다. 새로 설치할 때만 아래 두 명령을 프로젝트 루트에서 실행하세요. 설치에는 인터넷이 필요할 수 있습니다.
+작업 원장, 구현 검증, 스냅숏과 변경 비교, 보호 규칙, 검토형 내보내기를 지원합니다. 연동 방법은 [Python SDK](docs/PYTHON_API.ko.md), [JSON 스키마](docs/JSON_SCHEMA.ko.md), [CI 예제](docs/GITHUB_ACTIONS.ko.md)를 참고하세요.
+
+## 호환성과 참여
+
+[GitHub Actions](https://github.com/430amyui-ctrl/contextdocket/actions/runs/49809664342)에서 Windows·Ubuntu와 Python 3.11~3.15의 10개 조합을 확인했습니다. macOS는 호스팅 러너가 배정되지 않아 실행 전에 취소됐으며 미검증입니다.
+
+오류나 개선 제안은 [GitHub Issues](https://github.com/430amyui-ctrl/contextdocket/issues/new/choose)에 CLI·Python 버전, OS, 최소 합성 재현 방법과 함께 남겨주세요. 코드와 번역 기여는 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고하세요. GitHub 비공개 보안 제보는 비활성 상태입니다. 취약점 상세나 민감 정보는 공개 이슈에 올리지 말고 [보안 정책](SECURITY.md)을 확인하세요.
+
+## 소스 체크아웃에서 설치
+
+소스 체크아웃에서 설치하려면 저장소 루트에서 아래 두 명령을 실행하세요.
 
 ```powershell
 py -3 -m venv .venv
@@ -48,7 +64,7 @@ $project = "C:\path\to\project"
 
 기본 언어는 영어입니다. 명령행 --lang en 또는 --lang ko가 프로젝트 설정에 우선합니다. 이름은 최초 초기화 시 저장됩니다. .contextdocket/config.toml의 language와 [scan] 항목을 직접 편집하세요. 예를 들어 exclude = ["vendor/", "*.local"]을 지정할 수 있습니다. 경로는 프로젝트 기준이며 기본 제외 정책을 해제할 수 없습니다.
 
---verbose는 파일 목록을 보여줍니다. JSON은 언어와 무관한 식별자를 사용합니다. 종료 코드 0은 명령 실행 성공, 2는 사용법 또는 설정 오류, 5는 작업 오류입니다. 결과의 partial, issues, omissions를 확인하세요. Git 분석이 제한되면 .gitignore 적용이 보장되지 않습니다. DB는 암호화되지 않으며 탐지에 누락이 있을 수 있습니다. 공유 전 출력을 검토하세요. [개발 기록](docs/DEV_LOG.md)과 [기능별 상태](docs/IMPLEMENTATION_STATUS.md)를 참고하세요.
+--verbose는 파일 목록을 보여줍니다. JSON은 언어와 무관한 식별자를 사용합니다. 종료 코드 0은 명령 실행 성공, 2는 사용법 또는 설정 오류, 5는 작업 오류입니다. 결과의 partial, issues, omissions를 확인하세요. Git 분석이 제한되면 .gitignore 적용이 보장되지 않습니다. DB는 암호화되지 않으며 탐지에 누락이 있을 수 있습니다. 공유 전 출력을 검토하세요. [변경 이력](CHANGELOG.md)과 [기능별 상태](docs/IMPLEMENTATION_STATUS.md)를 참고하세요.
 
 ## 작업 원장
 
@@ -147,7 +163,7 @@ file_changed의 --value는 명시적인 스냅숏 ID 또는 64자리 SHA-256입�
 
 설치 후 이 저장소에서 아래 두 줄을 먼저 실행하세요. Demo는 아직 없는 폴더여야 합니다. 합성 예제가 초기화, 스캔, 작업 등록, 보호 파일 변경, 차이 비교, 검증을 실행합니다. 완료 보고와 달리 export.py가 없고 app.py 검증은 통과합니다. 문서 작업은 대기 중입니다. 설정 변경과 합성 값 마스킹도 확인하세요. 두 미리보기를 검토한 후 REVIEWED_TOKEN을 예제에서 출력한 시각과 해시 전체로 바꿔 저장하세요. [실제 Markdown](examples/HANDOFF.md)과 [실제 JSON](examples/PROJECT_STATE.json)의 시각, ID, 해시는 실행마다 달라질 수 있습니다.
 
-~~~powershell
+```powershell
 $project = ".\Demo"
 .\.venv\Scripts\python.exe examples\demo.py $project
 $tool = ".\.venv\Scripts\contextdocket.exe"
@@ -160,7 +176,7 @@ $tool = ".\.venv\Scripts\contextdocket.exe"
 & $tool --project $project config
 & $tool --project $project config set format both
 & $tool --project $project config get format
-~~~
+```
 
 - 초기화된 프로젝트에서 handoff를 대화형으로 실행하면 검토 후 YES를 입력해야 저장됩니다. 리디렉션 또는 --json 사용 시 --preview의 files와 approve_digest를 검토한 뒤 동일한 옵션에서 --preview를 --approve-digest TOKEN으로 교체하세요. 30분이 지나거나 내용이 달라지면 다시 검토하세요. 자동 승인 연결은 피하고 문서는 직접 전달하세요.
 - config set KEY VALUE로 프로젝트별 SQLite 기본값을 지정합니다. CLI 옵션, 저장 설정, 내장 기본값 순으로 적용합니다. target은 universal 또는 codex, claude, cursor입니다. scope는 open 또는 all, task입니다. --task ID는 특정 작업을 선택합니다. open은 취소와 검증 통과한 완료 보고를 제외합니다. profile은 standard 또는 compact, detailed입니다. format은 both 또는 md, json입니다. language는 TOML의 en 또는 ko를 따릅니다. output은 .contextdocket/handoffs, max_chars는 파일당 1000000자입니다. 허용 범위는 1~1000000자입니다. --lang은 명령 앞에 두세요. --target, --scope, --profile, --format, --output, --max-chars는 명령 뒤에 둡니다.

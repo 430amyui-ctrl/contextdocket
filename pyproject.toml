@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "contextdocket"
 version = "0.1.0"
-readme = "README.md"
+readme = "docs/PYPI_DESCRIPTION.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"

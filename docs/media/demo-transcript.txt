@@ -1,0 +1,39 @@
+Initialize and scan
+$ contextdocket --json init && contextdocket --json scan
+project = Launch demo
+created = true
+files = 2
+Git state = not_repository
+
+Register reported work
+$ contextdocket --json task update TASK-001 --status reported_complete
+task = TASK-001
+title = Add CSV export
+criterion = file_exists
+reported status = reported_complete
+
+Check the evidence
+$ contextdocket --json verify --task TASK-001
+TASK-001 status = reported_complete
+TASK-001 verification = failed
+failed acceptance conditions = 1
+
+Detect a protected edit
+$ contextdocket --json lock check
+rule = LOCK-001
+path = settings.py
+result = modified
+changed rules = 1
+
+Review both handoff formats
+$ contextdocket --json handoff --target codex --task TASK-001 --preview
+Markdown first line: # CONTEXTDOCKET · codex
+JSON target = codex
+JSON verification = failed
+JSON changed rules = 1
+
+Save the reviewed files
+$ contextdocket --json history show HANDOFF-001
+Saved = true
+HANDOFF.md = intact
+PROJECT_STATE.json = intact

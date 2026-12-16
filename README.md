@@ -2,29 +2,45 @@
 
 **Continue with evidence, not assumptions.**
 
-An open-source, local-first toolkit for AI-assisted development continuity. The goal is to preserve requirements, track implementation evidence, detect project changes and protect constraints, then produce reviewed structured handoffs across AI coding tools.
+A local-first CLI for AI-assisted development. Check whether reported work meets recorded acceptance criteria, detect edits to protected files, and hand off the evidence as reviewed Markdown and JSON.
 
-## Project status
-Version 0.1.0 is available on [PyPI](https://pypi.org/project/contextdocket/0.1.0/) and [GitHub Releases](https://github.com/430amyui-ctrl/contextdocket/releases/tag/v0.1.0). The initial release targets Python 3.11+, a CLI, English/Korean, local SQLite and Markdown/JSON exports. GUI is a later milestone. No affiliation with OpenAI, Anthropic or Cursor is implied.
+[한국어](README.ko.md) · [PyPI](https://pypi.org/project/contextdocket/) · [GitHub Release v0.1.0](https://github.com/430amyui-ctrl/contextdocket/releases/tag/v0.1.0) · [MIT](LICENSE)
 
-## Start here
+![Actual CONTEXTDOCKET CLI output from a synthetic demo. A reported completion fails verification, a protected file changes, and both handoff files are saved and checked.](docs/media/cli-demo.gif)
 
-Install with `pip install contextdocket` or use the local source checkout. Run the synthetic quick start to review and save the first handoff. Use Universal, Codex, Claude Code or Cursor guidance when passing the document manually. Evidence checks compare actual files or explicitly recorded observations with registered acceptance criteria.
+[Read the demo transcript](docs/media/demo-transcript.txt)
 
-[Quick start](docs/QUICK_START.md) · [Python SDK](docs/PYTHON_API.md) · [JSON Schema](docs/JSON_SCHEMA.md) · [GitHub Actions sample](docs/GITHUB_ACTIONS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+## Install and try it
 
-[GitHub Actions](https://github.com/430amyui-ctrl/contextdocket/actions/runs/49809664342) passed all 10 Windows and Ubuntu jobs for Python 3.11–3.15. The 5 macOS jobs were cancelled before execution because GitHub could not assign a hosted runner. macOS remains unverified.
+Run these commands in a Python 3.11+ virtual environment. Choose an existing project folder for the next three commands.
 
-## Intended workflow
-Initialize a workspace, scan repository metadata, register a task, capture a snapshot, compare changes, check explicit acceptance criteria, then review and export a handoff. A reported completion is not verified implementation. Checks are limited to specified evidence; privacy detection is best effort. No AI API or network required for planned core features after installation.
+```sh
+python -m pip install contextdocket
+contextdocket --version
+contextdocket init
+contextdocket scan
+contextdocket handoff --target codex --preview
+```
 
-## Development and contributions
-See PROJECT_SPEC.md, FEATURES.md, ARCHITECTURE.md, UI_SPEC.md, SECURITY.md, TEST_PLAN.md, ROADMAP.md and DEVELOPMENT_TASKS.md. See local commands below. Contributions should be reproducible and use synthetic data; do not share secrets or private code. A private vulnerability reporting channel must be set before public release.
+Use the [quick start](docs/QUICK_START.md) to register a task, check its acceptance criteria and save both handoff files after review. The demo uses a deliberately missing CSV export file.
 
-## License
-MIT License. Copyright (c) 2026 430amyui-ctrl. See [LICENSE](LICENSE).
+## Three ways to use it
 
-## Local usage
+| Use case | What the demo shows |
+|---|---|
+| Check an AI completion report | TASK-001 was reported complete. Its required export.py does not exist, so verification reports failed. |
+| Detect a protected change | LOCK-001 flags a change to settings.py against the recorded baseline. |
+| Continue in another AI tool | Review and approve the Markdown and JSON files, then share them manually. Adapters support Codex, Claude Code, Cursor and a general-purpose format. |
+
+Core features include a task ledger, local verification, snapshots and diffs, protected paths, and reviewed exports. See the [Python SDK](docs/PYTHON_API.md), [JSON schema](docs/JSON_SCHEMA.md), and [CI example](docs/GITHUB_ACTIONS.md) for integrations.
+
+## Compatibility and feedback
+
+[GitHub Actions](https://github.com/430amyui-ctrl/contextdocket/actions/runs/49809664342) passed 10 jobs covering Windows and Ubuntu with Python 3.11–3.15. macOS jobs were cancelled before they ran because no hosted runner was assigned. macOS remains unverified.
+
+Use [GitHub Issues](https://github.com/430amyui-ctrl/contextdocket/issues/new/choose) for bugs or suggestions. Include the CLI and Python versions, OS, and a minimal synthetic reproduction. For patches and translations, see [CONTRIBUTING.md](CONTRIBUTING.md). For security issues, read [SECURITY.md](SECURITY.md) and keep vulnerability details and sensitive data out of public issues. GitHub private vulnerability reporting has not been enabled.
+
+## Install from a source checkout
 
 Run these commands from the project root for a new installation. Installation may need network access. Skip this step if the virtual environment is ready.
 
@@ -48,7 +64,7 @@ $project = "C:\path\to\project"
 
 The default is English. Explicit --lang en or --lang ko overrides project settings. The name is saved on first init. Edit language and [scan] in .contextdocket/config.toml directly. For example, set exclude = ["vendor/", "*.local"]. Paths are project-relative. Mandatory exclusions always apply.
 
-Use --verbose for inventory. JSON identifiers remain stable across locales. Exit codes are 0 for command success, 2 for usage/configuration and 5 for operational errors. Review partial, issues and omissions. Git ignore rules may be unavailable when Git is restricted. SQLite is unencrypted and secret detection can miss sensitive data. Review output before sharing. See [development log](docs/DEV_LOG.md) and [feature status](docs/IMPLEMENTATION_STATUS.md).
+Use --verbose for inventory. JSON identifiers remain stable across locales. Exit codes are 0 for command success, 2 for usage/configuration and 5 for operational errors. Review partial, issues and omissions. Git ignore rules may be unavailable when Git is restricted. SQLite is unencrypted and secret detection can miss sensitive data. Review output before sharing. See the [feature status](docs/IMPLEMENTATION_STATUS.md).
 
 ## Task ledger
 
@@ -147,7 +163,7 @@ Reuse $tool and $project from the local setup. These synthetic examples assume e
 
 After installation, run the first two lines below from this checkout with a **new** Demo folder. The synthetic example runs init, scan, task registration, a protected edit, diff and verify. Expect a missing export.py despite a completion report, verified app.py, pending documentation, a masked synthetic assignment and a changed limit. Read both previews before replacing REVIEWED_TOKEN with the full timestamp and digest printed by the script. See [actual Markdown](examples/HANDOFF.md) and [actual JSON](examples/PROJECT_STATE.json). Times, IDs and hashes vary by workspace.
 
-~~~powershell
+```powershell
 $project = ".\Demo"
 .\.venv\Scripts\python.exe examples\demo.py $project
 $tool = ".\.venv\Scripts\contextdocket.exe"
@@ -160,7 +176,7 @@ $tool = ".\.venv\Scripts\contextdocket.exe"
 & $tool --project $project config
 & $tool --project $project config set format both
 & $tool --project $project config get format
-~~~
+```
 
 - In an initialized workspace, handoff in an interactive terminal shows the review and requires YES. With redirected streams or --json use --preview, inspect files and approve_digest, then repeat the same options with --approve-digest TOKEN instead of --preview. The token expires in 30 minutes. Review again after any change. Never blindly pipe approval. Transfer documents manually.
 - Defaults in config are target universal (codex, claude, cursor), scope open (all, task with --task ID), profile standard (compact, detailed), format both (md, json), language from TOML (en or ko), output .contextdocket/handoffs and max_chars 1000000 (1–1000000 Unicode characters per file). Use config set KEY VALUE. CLI overrides stored SQLite preferences, then built-ins apply. Use --lang before the command. Other overrides are --target, --scope, --profile, --format, --output and --max-chars. --task selects task scope. Open excludes cancelled and verified reported completions.

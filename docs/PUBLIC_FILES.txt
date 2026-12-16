@@ -88,3 +88,7 @@ tools/check_dist.py
 tools/dependency_inventory.py
 tools/publication_audit.py
 UI_SPEC.md
+docs/media/cli-demo.gif
+docs/media/demo-transcript.txt
+tools/record_launch_demo.py
+docs/PYPI_DESCRIPTION.md
